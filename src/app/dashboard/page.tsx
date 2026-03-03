@@ -1,0 +1,8 @@
+'use client';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+export default function Dashboard() {
+  const router = useRouter();
+  useEffect(() => { if (!localStorage.getItem('auth_token')) router.push('/auth'); }, [router]);
+  return (<main className="min-h-screen bg-slate-950 text-slate-50 p-8"><div className="max-w-5xl mx-auto"><h1 className="text-3xl font-bold mb-2">CrisisVault: Dementia Legal Defense</h1><p className="text-slate-400 mb-8">Emergency document organizer that creates legally defensible mental capacity timelines for families facing sudden legal </p><div className="grid grid-cols-1 md:grid-cols-3 gap-6"><div key={0} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Emergency 48-hour mode: Prioritized document upload queue with automated SMS/email reminders to family members and auto-tagging of urgent documents</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={1} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Capacity timeline visualization: Interactive chronological chart linking medical records, video evidence, and legal documents to prove mental state at specific dates for court presentations</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={2} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Jurisdiction-specific legal checklists: Dynamic task lists for Ohio (expandable) covering divorce dementia protocols, guardianship filing requirements, and emergency asset protection steps</h3><p className="text-slate-400 text-sm">Feature active</p></div></div></div></main>);
+}
